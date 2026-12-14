@@ -17,7 +17,7 @@ const isProductionDomain =
   process.env.NODE_ENV === "production";
 
 export const viewport: Viewport = {
-  themeColor: "#0047B7",
+  themeColor: "#050d1d",
   width: "device-width",
   initialScale: 1,
 };
@@ -130,7 +130,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans min-h-full flex flex-col bg-white text-slate-900 antialiased selection:bg-amber-100 selection:text-amber-900">
+      <body className="font-sans min-h-full flex flex-col text-slate-100 antialiased">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

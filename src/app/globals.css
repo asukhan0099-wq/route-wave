@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Route Wave — premium dark navy / vivid blue / amber-gold theme
+   ============================================================ */
+
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #0a192f;
-    --brand-blue: #0047b7;
-    --brand-blue-hover: #003994;
-    --brand-blue-light: #f0f6ff;
+    --background: #050d1d;
+    --foreground: #e6eef9;
+    --brand-blue: #1d6fe0;
+    --brand-blue-hover: #2f83ec;
+    --brand-blue-light: #0d2242;
     --brand-gold: #d4a233;
-    --brand-gold-hover: #c29227;
-    --brand-gold-light: #fef9ee;
+    --brand-gold-hover: #f5b93f;
+    --brand-gold-light: #2a2110;
     --brand-navy: #0a192f;
-    --brand-navy-dark: #06162d;
+    --brand-navy-dark: #050d1d;
   }
 
   html {
@@ -20,21 +24,11 @@
     max-width: 100vw;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
   body {
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(29, 111, 224, 0.22), transparent 60%),
+      radial-gradient(900px 480px at -10% 30%, rgba(212, 162, 51, 0.1), transparent 55%),
+      linear-gradient(180deg, #07142a 0%, #050d1d 40%, #040a17 100%);
     background-color: var(--background);
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -44,9 +38,213 @@
     max-width: 100vw;
   }
 
-  /* Accessible corporate focus indicators matching brand blue */
   :focus-visible {
-    outline: 2px solid #0047b7;
+    outline: 2px solid #f5b93f;
     outline-offset: 2px;
   }
+
+  ::selection {
+    background: rgba(245, 185, 63, 0.85);
+    color: #1a1205;
+  }
+}
+
+/* ---------- Dark-theme remap of the light utility palette ----------
+   Unlayered rules win over Tailwind's layered utilities, so every
+   existing page (about / services / contact / privacy) inherits the
+   dark theme without touching its content or markup. */
+.bg-white { background-color: rgba(13, 32, 60, 0.72); }
+.bg-slate-50 { background-color: rgba(8, 20, 40, 0.88); }
+.bg-slate-100 { background-color: rgba(30, 58, 95, 0.55); }
+.bg-blue-50\/80, .bg-blue-50, .bg-blue-100 { background-color: rgba(29, 111, 224, 0.18); }
+.bg-amber-50 { background-color: rgba(212, 162, 51, 0.12); }
+.bg-amber-100 { background-color: rgba(212, 162, 51, 0.22); }
+.border-slate-200 { border-color: rgba(96, 150, 220, 0.22); }
+.border-slate-100 { border-color: rgba(96, 150, 220, 0.14); }
+.border-slate-300 { border-color: rgba(120, 170, 235, 0.35); }
+.border-amber-200 { border-color: rgba(245, 185, 63, 0.4); }
+.text-slate-900 { color: #f8fafc; }
+.text-slate-800 { color: #e6eef9; }
+.text-slate-700 { color: #cbd5e1; }
+.text-slate-650 { color: #b9cadd; }
+.text-slate-600 { color: #a9bed8; }
+.text-slate-500 { color: #93a9c4; }
+.text-amber-700, .text-amber-600 { color: #f5b93f; }
+.text-amber-800, .text-amber-900 { color: #fde68a; }
+.text-emerald-600 { color: #34d399; }
+.text-emerald-800 { color: #6ee7b7; }
+.text-red-600 { color: #f87171; }
+.hover\:bg-slate-50:hover { background-color: rgba(29, 111, 224, 0.14); }
+.hover\:bg-slate-100:hover { background-color: rgba(29, 111, 224, 0.2); }
+.hover\:text-amber-700:hover { color: #fcd34d; }
+
+/* Form fields on the dark theme */
+input, select, textarea {
+  color: #f1f5f9;
+  caret-color: #f5b93f;
+}
+input::placeholder, textarea::placeholder { color: #7d93b2; }
+select option { color: #0a192f; }
+
+/* Glassy lift + glow for bordered cards anywhere in main */
+main [class*="rounded-lg"][class*="border"],
+main [class*="rounded-md"][class*="border"] {
+  backdrop-filter: blur(6px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+main [class*="rounded-lg"][class*="border"]:hover,
+main [class*="rounded-md"][class*="border"]:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 185, 63, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 10, 35, 0.55),
+    0 0 0 1px rgba(96, 165, 250, 0.12),
+    0 8px 32px rgba(29, 111, 224, 0.22);
+}
+
+/* Gentle image zoom inside clipped frames */
+main .overflow-hidden > img,
+main .overflow-hidden img.object-cover {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+main .overflow-hidden:hover > img,
+main .overflow-hidden:hover img.object-cover {
+  transform: scale(1.05);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rw-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rw-orbit-counter { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes rw-spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes rw-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes rw-glow-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes rw-wheel-spin { to { transform: rotate(360deg); } }
+@keyframes rw-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes rw-drive-ltr {
+  0% { left: -16rem; }
+  100% { left: 105%; }
+}
+@keyframes rw-drive-rtl {
+  0% { right: -12rem; }
+  100% { right: 105%; }
+}
+@keyframes rw-lane-move {
+  from { background-position-x: 0; }
+  to { background-position-x: -96px; }
+}
+@keyframes rw-lane-move-rev {
+  from { background-position-x: 0; }
+  to { background-position-x: 72px; }
+}
+@keyframes rw-gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes rw-fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rw-shine {
+  from { transform: translateX(-140%) skewX(-18deg); }
+  to { transform: translateX(240%) skewX(-18deg); }
+}
+
+/* ---------- Animation utility classes ---------- */
+.rw-orbit { animation: rw-orbit 16s linear infinite; will-change: transform; }
+.rw-orbit-counter { animation: rw-orbit-counter 16s linear infinite; will-change: transform; }
+.rw-orbit-fast { animation: rw-orbit 9s linear infinite; }
+.rw-spin-slow-rev { animation: rw-spin-rev 46s linear infinite; }
+.rw-float { animation: rw-float 6s ease-in-out infinite; }
+.rw-glow-pulse { animation: rw-glow-pulse 5s ease-in-out infinite; }
+.rw-glow-pulse-delayed { animation: rw-glow-pulse 6.5s ease-in-out -2.5s infinite; }
+.rw-truck-bob { animation: rw-bob 0.9s ease-in-out infinite; }
+.rw-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rw-wheel-spin 0.85s linear infinite;
+}
+.rw-drive-ltr { animation: rw-drive-ltr 13s linear infinite; will-change: left; }
+.rw-drive-rtl { animation: rw-drive-rtl 19s linear infinite; animation-delay: -7s; will-change: right; }
+.rw-lane-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(245, 185, 63, 0.95) 0 44px,
+    transparent 44px 96px
+  );
+  background-size: 96px 100%;
+  animation: rw-lane-move 0.7s linear infinite;
+}
+.rw-lane-dashes-far {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.8) 0 30px,
+    transparent 30px 72px
+  );
+  background-size: 72px 100%;
+  animation: rw-lane-move-rev 0.9s linear infinite;
+}
+.rw-hero-title {
+  background: linear-gradient(92deg, #ffffff 15%, #93c5fd 45%, #f5b93f 75%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rw-gradient-pan 9s ease-in-out infinite;
+}
+.rw-fade-up { animation: rw-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rw-delay-1 { animation-delay: 0.12s; }
+.rw-delay-2 { animation-delay: 0.24s; }
+.rw-delay-3 { animation-delay: 0.38s; }
+
+/* Scroll reveal (paired with Reveal.tsx) */
+.rw-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rw-reveal.rw-revealed { opacity: 1; transform: translateY(0); }
+
+/* Button shine sweep */
+.rw-btn { position: relative; overflow: hidden; }
+.rw-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.rw-btn:hover::after { animation: rw-shine 0.8s ease; }
+
+/* Animated gradient hairline (header/footer accents) */
+.rw-gradient-line {
+  background: linear-gradient(90deg, transparent, #1d6fe0, #f5b93f, #1d6fe0, transparent);
+  background-size: 220% auto;
+  animation: rw-gradient-pan 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rw-reveal { opacity: 1; transform: none; }
+  .rw-drive-ltr { left: 6%; }
+  .rw-drive-rtl { right: 6%; }
 }

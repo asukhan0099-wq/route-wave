@@ -16,6 +16,9 @@ import {
 import { Button } from "@/components/ui/Button";
 import { siteConfig, getActiveServices } from "@/config/site";
 import { FleetOrientationShowcase } from "@/components/fleet/FleetOrientationShowcase";
+import { OrbitLogo } from "@/components/ui/OrbitLogo";
+import { RoadStrip } from "@/components/ui/RoadStrip";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function HomePage() {
   const activeServices = getActiveServices();
@@ -34,26 +37,30 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover object-center opacity-30 brightness-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050d1d] via-[#07142a]/90 to-[#0a2a5e]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050d1d] via-transparent to-transparent" />
+          <div className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-blue-600/25 blur-3xl rw-glow-pulse" />
+          <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-amber-500/15 blur-3xl rw-glow-pulse-delayed" />
+          <div className="absolute inset-0 opacity-[0.13] [background-image:linear-gradient(rgba(147,197,253,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-amber-400 text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-6 max-w-full flex-wrap leading-normal">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+          <div className="max-w-2xl w-full min-w-0 lg:col-span-7">
+            <div className="rw-fade-up inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-amber-300/30 text-amber-300 shadow-[0_0_24px_rgba(245,185,63,0.18)] text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-6 max-w-full flex-wrap leading-normal">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
               <span>Commercial Road Haulage • United Arab Emirates</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-6">
+            <h1 className="rw-fade-up rw-delay-1 rw-hero-title text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-6">
               {siteConfig.headline}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl">
+            <p className="rw-fade-up rw-delay-2 text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl">
               {siteConfig.supportingCopy}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="rw-fade-up rw-delay-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <Button
                 href="/contact"
                 variant="primary"
@@ -66,7 +73,7 @@ export default function HomePage() {
                 href="/services"
                 variant="outline"
                 size="lg"
-                className="text-white border-slate-700 hover:bg-slate-900/60"
+                className="text-white"
               >
                 View Services
               </Button>
@@ -100,12 +107,18 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          <div className="lg:col-span-5 min-w-0 rw-fade-up rw-delay-2">
+            <OrbitLogo />
+          </div>
+          </div>
         </div>
+        <RoadStrip className="relative z-10" />
       </section>
 
       {/* 2. Short Company Introduction */}
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-widest">
@@ -175,6 +188,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -194,13 +208,14 @@ export default function HomePage() {
             </p>
           </div>
 
+          <Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {activeServices.map((service) => (
               <div
                 key={service.id}
                 className="bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col shadow-xs hover:border-slate-300 transition-colors"
               >
-                <div className="relative aspect-video w-full min-h-[200px] sm:min-h-[240px] bg-slate-100">
+                <div className="relative aspect-video w-full min-h-[200px] sm:min-h-[240px] bg-slate-100 overflow-hidden">
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
@@ -264,6 +279,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -286,10 +302,11 @@ export default function HomePage() {
             </p>
           </div>
 
+          <Reveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {/* Step 1 */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col">
-              <div className="w-10 h-10 rounded-md bg-slate-900 text-white font-bold text-base flex items-center justify-center mb-5">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1d6fe0] to-[#062a63] text-amber-300 font-extrabold text-base flex items-center justify-center mb-5 shadow-[0_10px_24px_rgba(29,111,224,0.45)] ring-1 ring-amber-300/40">
                 01
               </div>
               <div className="flex items-center gap-2 mb-2">
@@ -306,7 +323,7 @@ export default function HomePage() {
 
             {/* Step 2 */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col">
-              <div className="w-10 h-10 rounded-md bg-slate-900 text-white font-bold text-base flex items-center justify-center mb-5">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1d6fe0] to-[#062a63] text-amber-300 font-extrabold text-base flex items-center justify-center mb-5 shadow-[0_10px_24px_rgba(29,111,224,0.45)] ring-1 ring-amber-300/40">
                 02
               </div>
               <div className="flex items-center gap-2 mb-2">
@@ -323,7 +340,7 @@ export default function HomePage() {
 
             {/* Step 3 */}
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col">
-              <div className="w-10 h-10 rounded-md bg-slate-900 text-white font-bold text-base flex items-center justify-center mb-5">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1d6fe0] to-[#062a63] text-amber-300 font-extrabold text-base flex items-center justify-center mb-5 shadow-[0_10px_24px_rgba(29,111,224,0.45)] ring-1 ring-amber-300/40">
                 03
               </div>
               <div className="flex items-center gap-2 mb-2">
@@ -338,6 +355,8 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+
+          </Reveal>
 
           {/* Important honest disclaimer */}
           <div className="mt-8 p-4 rounded-md bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-3">
@@ -354,6 +373,7 @@ export default function HomePage() {
       {/* 5. Useful Information Customers Should Provide */}
       <section className="py-16 sm:py-20 bg-slate-900 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
@@ -427,12 +447,14 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 6. Final Call to Action */}
-      <section className="py-16 sm:py-20 bg-slate-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative py-16 sm:py-20 bg-slate-50 overflow-hidden">
+        <div className="absolute left-1/2 top-0 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl rw-glow-pulse" aria-hidden="true" />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
             Ready to Discuss Your Transport Requirements?
           </h2>
