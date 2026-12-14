@@ -6,16 +6,16 @@
 
 @layer base {
   :root {
-    --background: #1f4c8f;
+    --background: #050d1d;
     --foreground: #e6eef9;
     --brand-blue: #1d6fe0;
     --brand-blue-hover: #2f83ec;
-    --brand-blue-light: #1b3f73;
-    --brand-gold: #e3b341;
+    --brand-blue-light: #0d2242;
+    --brand-gold: #d4a233;
     --brand-gold-hover: #f5b93f;
-    --brand-gold-light: #4a3812;
-    --brand-navy: #24569c;
-    --brand-navy-dark: #1f4c8f;
+    --brand-gold-light: #2a2110;
+    --brand-navy: #0a192f;
+    --brand-navy-dark: #050d1d;
   }
 
   html {
@@ -26,9 +26,9 @@
 
   body {
     background:
-      radial-gradient(1100px 520px at 85% -10%, rgba(56, 132, 240, 0.34), transparent 60%),
-      radial-gradient(900px 480px at -10% 30%, rgba(227, 179, 65, 0.22), transparent 55%),
-      linear-gradient(180deg, #2e62b4 0%, #24569c 40%, #1d4884 100%);
+      radial-gradient(1100px 520px at 85% -10%, rgba(29, 111, 224, 0.22), transparent 60%),
+      radial-gradient(900px 480px at -10% 30%, rgba(212, 162, 51, 0.1), transparent 55%),
+      linear-gradient(180deg, #07142a 0%, #050d1d 40%, #040a17 100%);
     background-color: var(--background);
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -53,15 +53,13 @@
    Unlayered rules win over Tailwind's layered utilities, so every
    existing page (about / services / contact / privacy) inherits the
    dark theme without touching its content or markup. */
-.bg-white { background-color: rgba(58, 102, 162, 0.72); }
-.bg-slate-950 { background-color: #24569c; }
-.bg-slate-900 { background-color: #2a5fae; }
-.bg-slate-50 { background-color: rgba(42, 84, 144, 0.88); }
-.bg-slate-100 { background-color: rgba(82, 128, 184, 0.55); }
+.bg-white { background-color: rgba(13, 32, 60, 0.72); }
+.bg-slate-50 { background-color: rgba(8, 20, 40, 0.88); }
+.bg-slate-100 { background-color: rgba(30, 58, 95, 0.55); }
 .bg-blue-50\/80, .bg-blue-50, .bg-blue-100 { background-color: rgba(29, 111, 224, 0.18); }
-.bg-amber-50 { background-color: rgba(227, 179, 65, 0.2); }
-.bg-amber-100 { background-color: rgba(227, 179, 65, 0.34); }
-.border-slate-200 { border-color: rgba(227, 179, 65, 0.32); }
+.bg-amber-50 { background-color: rgba(212, 162, 51, 0.12); }
+.bg-amber-100 { background-color: rgba(212, 162, 51, 0.22); }
+.border-slate-200 { border-color: rgba(96, 150, 220, 0.22); }
 .border-slate-100 { border-color: rgba(96, 150, 220, 0.14); }
 .border-slate-300 { border-color: rgba(120, 170, 235, 0.35); }
 .border-amber-200 { border-color: rgba(245, 185, 63, 0.4); }
@@ -98,10 +96,10 @@ main [class*="rounded-md"][class*="border"] {
 main [class*="rounded-lg"][class*="border"]:hover,
 main [class*="rounded-md"][class*="border"]:hover {
   transform: translateY(-4px);
-  border-color: rgba(245, 185, 63, 0.7);
+  border-color: rgba(245, 185, 63, 0.45);
   box-shadow: 0 18px 42px rgba(0, 10, 35, 0.55),
     0 0 0 1px rgba(96, 165, 250, 0.12),
-    0 8px 32px rgba(56, 132, 240, 0.34);
+    0 8px 32px rgba(29, 111, 224, 0.22);
 }
 
 /* Gentle image zoom inside clipped frames */
@@ -195,7 +193,7 @@ main .overflow-hidden:hover img.object-cover {
   animation: rw-lane-move-rev 0.9s linear infinite;
 }
 .rw-hero-title {
-  background: linear-gradient(92deg, #ffffff 10%, #bfdbfe 35%, #f5b93f 60%, #fde68a 80%, #ffffff 100%);
+  background: linear-gradient(92deg, #ffffff 15%, #93c5fd 45%, #f5b93f 75%, #ffffff 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -231,7 +229,7 @@ main .overflow-hidden:hover img.object-cover {
 
 /* Animated gradient hairline (header/footer accents) */
 .rw-gradient-line {
-  background: linear-gradient(90deg, transparent, #f5b93f, #fde68a, #f5b93f, transparent);
+  background: linear-gradient(90deg, transparent, #1d6fe0, #f5b93f, #1d6fe0, transparent);
   background-size: 220% auto;
   animation: rw-gradient-pan 7s linear infinite;
 }
@@ -250,3 +248,31 @@ main .overflow-hidden:hover img.object-cover {
   .rw-drive-ltr { left: 6%; }
   .rw-drive-rtl { right: 6%; }
 }
+
+/* ---------- Extra animations + attractive buttons ---------- */
+@keyframes rw-btn-pan { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes rw-btn-glow {
+  0%,100% { box-shadow: 0 10px 28px rgba(29,111,224,.5), 0 0 0 0 rgba(245,185,63,.45); }
+  50% { box-shadow: 0 14px 38px rgba(29,111,224,.7), 0 0 22px 4px rgba(245,185,63,.35); }
+}
+@keyframes rw-shine-loop { 0% { transform: translateX(-160%) skewX(-18deg); } 55%,100% { transform: translateX(260%) skewX(-18deg); } }
+@keyframes rw-twinkle { 0%,100% { opacity:.25; transform:scale(.8);} 50% { opacity:1; transform:scale(1.25);} }
+.rw-btn {
+  background-size: 220% auto !important;
+  animation: rw-btn-pan 5s ease-in-out infinite, rw-btn-glow 3.2s ease-in-out infinite;
+  border-radius: 9999px;
+  letter-spacing: .01em;
+}
+.rw-btn::after { animation: rw-shine-loop 3.4s ease-in-out infinite; }
+.rw-btn:hover { transform: translateY(-3px) scale(1.04); }
+.rw-btn:active { transform: translateY(0) scale(.98); }
+.rw-btn svg { transition: transform .3s ease; }
+.rw-btn:hover svg { transform: translateX(4px); }
+/* Twinkling gold dots on section eyebrow labels */
+main .uppercase.tracking-widest::before, main .uppercase.tracking-wider::before {
+  content: ""; display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:9999px;
+  background:#f5b93f; box-shadow:0 0 10px rgba(245,185,63,.9); animation: rw-twinkle 1.8s ease-in-out infinite; vertical-align: middle;
+}
+/* Icons gently float */
+main svg { transition: transform .35s ease; }
+main [class*="rounded-lg"][class*="border"]:hover svg { transform: translateY(-3px) scale(1.08); }

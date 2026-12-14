@@ -17,7 +17,7 @@ const isProductionDomain =
   process.env.NODE_ENV === "production";
 
 export const viewport: Viewport = {
-  themeColor: "#24569c",
+  themeColor: "#050d1d",
   width: "device-width",
   initialScale: 1,
 };
