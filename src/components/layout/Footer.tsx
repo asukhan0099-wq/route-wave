@@ -3,13 +3,16 @@ import Link from "next/link";
 import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig, getActiveServices } from "@/config/site";
+import { RoadStrip } from "@/components/ui/RoadStrip";
 
 export function Footer() {
   const currentYear = 2026;
   const activeServices = getActiveServices();
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-900">
+    <footer className="relative bg-[#040a17]/90 text-slate-300">
+      <RoadStrip />
+      <div className="rw-gradient-line h-[2px]" aria-hidden="true" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-slate-800">
           {/* Column 1: Brand & Legal */}

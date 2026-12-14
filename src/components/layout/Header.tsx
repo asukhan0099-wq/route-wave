@@ -50,11 +50,11 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <header className="sticky top-0 z-40 border-b border-blue-400/20 bg-[#050d1d]/85 shadow-[0_10px_36px_rgba(0,8,30,0.5)] backdrop-blur-xl">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Brand Logo */}
-          <Logo variant="light" />
+          <Logo variant="dark" />
 
           {/* Desktop Navigation */}
           <nav
@@ -69,8 +69,8 @@ export function Header() {
                   href={link.href}
                   className={`px-3.5 py-2 text-sm font-semibold rounded-md transition-colors ${
                     isActive
-                      ? "text-[#0047b7] bg-blue-50/80 font-bold"
-                      : "text-slate-650 hover:text-[#0047b7] hover:bg-slate-50"
+                      ? "text-amber-300 bg-blue-500/15 font-bold shadow-[inset_0_0_0_1px_rgba(245,185,63,0.35)]"
+                      : "text-slate-300 hover:text-white hover:bg-white/10"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
@@ -86,10 +86,10 @@ export function Header() {
             {siteConfig.contact.phone && (
               <a
                 href={`tel:${siteConfig.contact.phone}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#0047b7] px-3 py-2 rounded-md hover:bg-blue-50/50 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-amber-300 px-3 py-2 rounded-md hover:bg-white/10 transition-colors"
                 aria-label={`Call ${siteConfig.contact.phoneDisplay || siteConfig.contact.phone}`}
               >
-                <Phone className="w-3.5 h-3.5 text-[#0047b7]" />
+                <Phone className="w-3.5 h-3.5 text-amber-400" />
                 <span>{siteConfig.contact.phoneDisplay || siteConfig.contact.phone}</span>
               </a>
             )}
@@ -109,20 +109,21 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-md text-slate-700 hover:text-slate-950 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#0047b7] cursor-pointer"
+              className="p-2.5 rounded-md text-slate-200 hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#f5b93f] cursor-pointer"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6 text-slate-900" aria-hidden="true" />
+                <X className="w-6 h-6 text-white" aria-hidden="true" />
               ) : (
-                <Menu className="w-6 h-6 text-slate-900" aria-hidden="true" />
+                <Menu className="w-6 h-6 text-white" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
       </div>
+      <div className="rw-gradient-line h-[2px]" aria-hidden="true" />
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
@@ -132,7 +133,7 @@ export function Header() {
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className="bg-white border-b border-slate-200 px-5 pt-4 pb-8 space-y-4 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain w-full"
+            className="bg-[#07142a]/97 backdrop-blur-xl border-b border-blue-400/25 px-5 pt-4 pb-8 space-y-4 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain w-full"
             onClick={(e) => e.stopPropagation()}
           >
             <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
@@ -145,8 +146,8 @@ export function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center justify-between px-4 py-3 text-base font-semibold rounded-md min-h-[48px] ${
                       isActive
-                        ? "text-[#0047b7] bg-blue-50 font-bold"
-                        : "text-slate-700 hover:text-[#0047b7] hover:bg-slate-50"
+                        ? "text-amber-300 bg-blue-500/15 font-bold"
+                        : "text-slate-200 hover:text-white hover:bg-white/10"
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -159,13 +160,13 @@ export function Header() {
 
             {/* Configured Contact Actions */}
             {(siteConfig.contact.phone || siteConfig.contact.whatsapp) && (
-              <div className="pt-2 border-t border-slate-100 space-y-2">
+              <div className="pt-2 border-t border-white/10 space-y-2">
                 {siteConfig.contact.phone && (
                   <a
                     href={`tel:${siteConfig.contact.phone}`}
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md min-h-[44px]"
+                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 rounded-md min-h-[44px]"
                   >
-                    <Phone className="w-4 h-4 text-[#0047b7]" />
+                    <Phone className="w-4 h-4 text-amber-400" />
                     <span>{siteConfig.contact.phoneDisplay || siteConfig.contact.phone}</span>
                   </a>
                 )}
@@ -174,7 +175,7 @@ export function Header() {
                     href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md min-h-[44px]"
+                    className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 rounded-md min-h-[44px]"
                   >
                     <MessageSquare className="w-4 h-4 text-emerald-600" />
                     <span>WhatsApp Enquiry</span>
