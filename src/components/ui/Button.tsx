@@ -20,7 +20,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center font-medium transition-all duration-150 rounded-md select-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer";
+    "rw-btn inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg select-none hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer";
 
   const sizeStyles = {
     sm: "text-xs px-3.5 py-2 min-h-[36px] gap-1.5",
@@ -30,19 +30,19 @@ export function Button({
 
   const variantStyles = {
     primary:
-      "bg-[#0047b7] text-white hover:bg-[#003994] active:bg-[#002e78] focus-visible:outline-[#0047b7] border border-[#0047b7] shadow-sm",
+      "bg-gradient-to-r from-[#0047b7] via-[#1d6fe0] to-[#0047b7] bg-[length:200%_auto] hover:bg-right text-white focus-visible:outline-[#f5b93f] border border-blue-400/50 shadow-[0_10px_28px_rgba(29,111,224,0.45)] hover:shadow-[0_14px_36px_rgba(29,111,224,0.65)]",
     blue:
-      "bg-[#0047b7] text-white hover:bg-[#003994] active:bg-[#002e78] focus-visible:outline-[#0047b7] border border-[#0047b7] shadow-sm",
+      "bg-gradient-to-r from-[#0047b7] via-[#1d6fe0] to-[#0047b7] bg-[length:200%_auto] hover:bg-right text-white focus-visible:outline-[#f5b93f] border border-blue-400/50 shadow-[0_10px_28px_rgba(29,111,224,0.45)] hover:shadow-[0_14px_36px_rgba(29,111,224,0.65)]",
     amber:
-      "bg-[#d4a233] text-slate-950 font-semibold hover:bg-[#c29227] active:bg-[#af831d] focus-visible:outline-[#d4a233] border border-[#c29227] shadow-sm",
+      "bg-gradient-to-r from-[#c29227] via-[#f5b93f] to-[#c29227] bg-[length:200%_auto] hover:bg-right text-slate-950 font-semibold focus-visible:outline-[#f5b93f] border border-amber-300/60 shadow-[0_10px_28px_rgba(212,162,51,0.4)] hover:shadow-[0_14px_36px_rgba(245,185,63,0.6)]",
     navy:
-      "bg-[#0a192f] text-white hover:bg-[#061122] active:bg-[#030913] focus-visible:outline-[#0a192f] border border-[#0a192f] shadow-sm",
+      "bg-gradient-to-r from-[#0a192f] to-[#12315e] text-white focus-visible:outline-[#f5b93f] border border-blue-400/30 shadow-[0_10px_28px_rgba(0,20,60,0.55)]",
     secondary:
-      "bg-slate-100 text-slate-800 hover:bg-slate-200 active:bg-slate-300 focus-visible:outline-slate-600 border border-slate-200",
+      "bg-white/10 text-slate-100 hover:bg-white/15 focus-visible:outline-[#f5b93f] border border-white/20 backdrop-blur-sm",
     outline:
-      "bg-transparent text-slate-800 hover:bg-slate-50 hover:border-slate-400 active:bg-slate-100 focus-visible:outline-[#0047b7] border border-slate-300",
+      "bg-white/5 text-slate-100 hover:bg-white/10 hover:border-amber-300/60 focus-visible:outline-[#f5b93f] border border-white/25 backdrop-blur-sm",
     white:
-      "bg-white text-slate-900 hover:bg-slate-50 active:bg-slate-100 focus-visible:outline-white border border-transparent shadow-sm",
+      "bg-white text-slate-900 hover:bg-amber-50 focus-visible:outline-white border border-transparent shadow-[0_10px_28px_rgba(255,255,255,0.25)]",
   }[variant];
 
   const combinedClasses = `${baseStyles} ${sizeStyles} ${variantStyles} ${className}`;
