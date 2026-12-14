@@ -30,11 +30,11 @@ export function Button({
 
   const variantStyles = {
     primary:
-      "bg-gradient-to-r from-[#0047b7] via-[#1d6fe0] to-[#0047b7] bg-[length:200%_auto] hover:bg-right text-white focus-visible:outline-[#f5b93f] border border-blue-400/50 shadow-[0_10px_28px_rgba(29,111,224,0.45)] hover:shadow-[0_14px_36px_rgba(29,111,224,0.65)]",
+      "bg-gradient-to-r from-[#0047b7] via-[#2f83ec] to-[#d4a233] bg-[length:200%_auto] hover:bg-right text-white focus-visible:outline-[#f5b93f] border border-blue-400/50 shadow-[0_10px_28px_rgba(29,111,224,0.45)] hover:shadow-[0_14px_36px_rgba(29,111,224,0.65)]",
     blue:
-      "bg-gradient-to-r from-[#0047b7] via-[#1d6fe0] to-[#0047b7] bg-[length:200%_auto] hover:bg-right text-white focus-visible:outline-[#f5b93f] border border-blue-400/50 shadow-[0_10px_28px_rgba(29,111,224,0.45)] hover:shadow-[0_14px_36px_rgba(29,111,224,0.65)]",
+      "bg-gradient-to-r from-[#0047b7] via-[#2f83ec] to-[#d4a233] bg-[length:200%_auto] hover:bg-right text-white focus-visible:outline-[#f5b93f] border border-blue-400/50 shadow-[0_10px_28px_rgba(29,111,224,0.45)] hover:shadow-[0_14px_36px_rgba(29,111,224,0.65)]",
     amber:
-      "bg-gradient-to-r from-[#c29227] via-[#f5b93f] to-[#c29227] bg-[length:200%_auto] hover:bg-right text-slate-950 font-semibold focus-visible:outline-[#f5b93f] border border-amber-300/60 shadow-[0_10px_28px_rgba(212,162,51,0.4)] hover:shadow-[0_14px_36px_rgba(245,185,63,0.6)]",
+      "bg-gradient-to-r from-[#b8860b] via-[#ffd76a] to-[#d4a233] bg-[length:200%_auto] hover:bg-right text-slate-950 font-semibold focus-visible:outline-[#f5b93f] border border-amber-300/60 shadow-[0_10px_28px_rgba(212,162,51,0.4)] hover:shadow-[0_14px_36px_rgba(245,185,63,0.6)]",
     navy:
       "bg-gradient-to-r from-[#0a192f] to-[#12315e] text-white focus-visible:outline-[#f5b93f] border border-blue-400/30 shadow-[0_10px_28px_rgba(0,20,60,0.55)]",
     secondary:
