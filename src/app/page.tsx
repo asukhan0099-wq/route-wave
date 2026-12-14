@@ -37,8 +37,8 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover object-center opacity-30 brightness-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050d1d] via-[#07142a]/90 to-[#0a2a5e]/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050d1d] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#122e57] via-[#16386b]/85 to-[#1d4e8f]/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#122e57] via-transparent to-transparent" />
           <div className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-blue-600/25 blur-3xl rw-glow-pulse" />
           <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-amber-500/15 blur-3xl rw-glow-pulse-delayed" />
           <div className="absolute inset-0 opacity-[0.13] [background-image:linear-gradient(rgba(147,197,253,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(147,197,253,0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
